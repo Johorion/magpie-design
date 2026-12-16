@@ -1,12 +1,12 @@
-import { spawn } from "node:child_process"
-import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs"
-import { tmpdir } from "node:os"
+import { existsSync } from "node:fs"
 import { join } from "node:path"
+import { findChromiumBrowser, launchChromiumLoginWindow } from "./browser-runtime.mjs"
 import { LOGIN_URL } from "./context.mjs"
 
 const PROFILE_PREFIX = "magpie-ddesign-"
 const START_TIMEOUT_MS = 30_000
 const LOGIN_TIMEOUT_MS = 5 * 60_000
+const LOGIN_EXTRA_ARGUMENTS = ["--no-proxy-server", "--lang=zh-CN"]
 
 export function browserCandidates(environment = process.env, platformName = process.platform) {
   const candidates = []
@@ -60,54 +60,38 @@ async function readCookies(port) {
 }
 
 export async function browserLogin({ url = LOGIN_URL, timeoutMs = LOGIN_TIMEOUT_MS, startTimeoutMs = START_TIMEOUT_MS, environment = process.env, platformName = process.platform, verifyToken = async () => ({ ok: true }), signal } = {}) {
-  const executable = browserCandidates(environment, platformName)[0]
+  const executable = (environment === process.env ? findChromiumBrowser({ platform: platformName, env: environment, overridePath: environment.DDESIGN_BROWSER }) : "") || browserCandidates(environment, platformName)[0]
   if (!executable) return { type: "failed", error: "没有找到 Chromium 浏览器。装 Chrome / Edge，或设置 DDESIGN_BROWSER。" }
-  const profile = mkdtempSync(join(tmpdir(), PROFILE_PREFIX))
-  const child = spawn(executable, ["--remote-debugging-port=0", `--user-data-dir=${profile}`, "--no-first-run", "--no-default-browser-check", "--disable-extensions", "--disable-background-networking", "--disable-sync", "--disable-blink-features=AutomationControlled", "--exclude-switches=enable-automation", "--no-proxy-server", "--lang=zh-CN", url], { stdio: "ignore", windowsHide: false })
-  const close = async () => {
-    if (platformName === "win32" && child.pid) {
-      try { spawn("taskkill", ["/pid", String(child.pid), "/t", "/f"], { stdio: "ignore", windowsHide: true }) } catch {}
-    }
-    try { child.kill() } catch {}
-    await sleep(300)
-    try { rmSync(profile, { recursive: true, force: true }) } catch {}
+  let loginWindow
+  try {
+    loginWindow = await launchChromiumLoginWindow({
+      url,
+      executable,
+      profilePrefix: PROFILE_PREFIX,
+      startupTimeoutMs: startTimeoutMs,
+      platform: platformName,
+      extraArguments: LOGIN_EXTRA_ARGUMENTS,
+      signal,
+    })
+  } catch (error) {
+    if (signal?.aborted) return { type: "failed", error: "登录已取消" }
+    return { type: "failed", error: `浏览器没有就绪：${String(error?.message ?? error)}` }
   }
   try {
-    const portFile = join(profile, "DevToolsActivePort")
-    const deadline = Date.now() + startTimeoutMs
-    let port = 0
-    while (Date.now() < deadline) {
-      if (signal?.aborted) return { type: "failed", error: "登录已取消" }
-      if (existsSync(portFile)) {
-        const value = Number(readFileSync(portFile, "utf8").split(/\r?\n/)[0])
-        if (Number.isFinite(value) && value > 0) { port = value; break }
-      }
-      await sleep(200)
-    }
-    if (!port) return { type: "failed", error: "浏览器没有打开调试端口。" }
     const loginDeadline = Date.now() + timeoutMs
     let lastError = ""
     while (Date.now() < loginDeadline) {
       if (signal?.aborted) return { type: "failed", error: "登录已取消" }
       try {
-        const cookies = await readCookies(port)
+        const cookies = await readCookies(loginWindow.port)
         if (cookies) {
           const verification = await verifyToken(cookies, { signal })
-            if (verification?.ok) {
-              // account 必须带出去：调用方要靠它算出每个账号唯一的 accountId，
-              // 丢了就只能退回固定字符串，第二个账号会覆盖第一个。
-              return {
-                type: "success",
-                access: cookies.cookie,
-                account: verification.account ?? null,
-                metadata: { cookie: cookies.cookie, csrf: cookies.csrf },
-              }
-            }
+          if (verification?.ok) return { type: "success", access: cookies.cookie, metadata: { cookie: cookies.cookie, csrf: cookies.csrf } }
           lastError = String(verification?.message ?? "")
         }
       } catch (error) { lastError = String(error?.message ?? error) }
       await sleep(1000)
     }
     return { type: "failed", error: lastError || "等待登录超时，请在浏览器里完成堆友登录。" }
-  } finally { await close() }
+  } finally { await loginWindow.stop() }
 }

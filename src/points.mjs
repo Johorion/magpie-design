@@ -1,4 +1,5 @@
 import { WEB_BASE } from "./context.mjs"
+import { businessErrorFromPayload, errorFromResponse, isBusinessFailure } from "./errors.mjs"
 
 export const DAILY_CHECKIN_ACTION = "EVERYDAY_LOGIN"
 
@@ -33,19 +34,16 @@ async function requestPointApi(path, credential, { method = "GET", body, signal 
   } catch {
     payload = null
   }
-  if (payload?.success === false) {
-    const error = new Error(payload.detailMessage || payload.message || "堆友积分接口返回失败")
-    error.status = response.status
-    error.code = payload.code ?? null
-    throw error
-  }
-  if (!response.ok || payload === null) {
-    const error = new Error(`堆友积分接口返回 ${response.status}`)
-    error.status = response.status
-    error.code = null
-    throw error
-  }
+  if (!response.ok) throw errorFromResponse(response, text, payload)
+  if (isBusinessFailure(payload)) throw businessErrorFromPayload(payload, text, response)
+  if (payload === null) throw Object.assign(new Error(`HTTP ${response.status}`), { status: response.status })
   return payload.data ?? null
+}
+
+function numberOrNull(value) {
+  if (value === null || value === undefined || value === "") return null
+  const parsed = Number(value)
+  return Number.isFinite(parsed) ? parsed : null
 }
 
 export async function readPointTasks(credential, { signal } = {}) {
@@ -92,8 +90,8 @@ export async function readPointBalance(credential, { signal } = {}) {
   const balance = await requestPointApi(POINT_PATH.balance, credential, { signal })
   return {
     pointAccountId: balance?.pointAccountId ?? null,
-    amount: Number(balance?.amount ?? 0),
-    coinAmount: Number(balance?.coinAmount ?? 0),
+    amount: numberOrNull(balance?.amount),
+    coinAmount: numberOrNull(balance?.coinAmount),
     userId: balance?.userId ?? null,
     teamId: balance?.teamId ?? null,
   }

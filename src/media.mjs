@@ -1,3 +1,5 @@
+import { businessErrorFromPayload, errorFromResponse, isBusinessFailure } from "./errors.mjs"
+
 export const DESIGN_ORIGIN = "https://d.design"
 export const IMAGE_RATIOS = ["16_9", "4_3", "3_2", "1_1", "2_3", "3_4", "9_16"]
 export const IMAGE_CLARITIES = ["1K", "2K", "4K"]
@@ -8,12 +10,15 @@ export const TERMINAL_STATES = ["FINISHED", "FAILED"]
 const TERMINAL_FAILURE_STATUS = ["FAIL", "FAILED", "TIMEOUT"]
 
 export class DesignApiError extends Error {
-  constructor(message, { code, status, payload } = {}) {
+  constructor(message, { code, status, payload, rawBody, upstreamHeaders, authEvidence } = {}) {
     super(message)
     this.name = "DesignApiError"
     this.code = code ?? null
     this.status = status ?? null
     this.payload = payload ?? null
+    if (rawBody !== undefined) this.rawBody = rawBody
+    if (upstreamHeaders) this.upstreamHeaders = upstreamHeaders
+    if (authEvidence) this.authEvidence = true
   }
 }
 
@@ -52,6 +57,14 @@ export function resolveImageSize(model, { clarity = "1K", ratio = "1_1", hasRefe
     throw new DesignApiError(`模型 ${model?.name ?? model?.publicId ?? "unknown"} 的约束缺少 ${clarity}/${ratio} 尺寸`, { code: "SIZE_UNRESOLVED" })
   }
   return { width: size.width, height: size.height }
+}
+
+function allowedChoice(config, requested) {
+  const allowed = (Array.isArray(config?.allowedValues) ? config.allowedValues : []).map((item) => String(item?.value ?? item))
+  if (!allowed.length) return requested
+  if (allowed.includes(String(requested))) return String(requested)
+  const fallback = String(config?.defaultValue ?? "")
+  return allowed.includes(fallback) ? fallback : allowed[0]
 }
 
 function normalizeWorksItem(item, origin) {
@@ -101,27 +114,24 @@ function normalizeRecord(record, origin) {
 export function createMediaClient(credential, { origin = DESIGN_ORIGIN, fetchImpl = globalThis.fetch } = {}) {
   const headers = authHeaders(credential)
 
-  async function call(path, { method = "GET", body, query } = {}) {
+  async function call(path, { method = "GET", body, query, signal } = {}) {
     const response = await fetchImpl(`${origin}/api${path}${buildQuery(query)}`, {
       method,
       headers,
       body: body === undefined ? undefined : JSON.stringify(body),
+      signal,
     })
     const text = await response.text()
     let payload = null
     try {
       payload = text ? JSON.parse(text) : null
     } catch {
-      throw new DesignApiError(`接口返回非 JSON：${path}`, { status: response.status, payload: text.slice(0, 500) })
+      if (!response.ok) throw errorFromResponse(response, text, null)
+      throw new DesignApiError(`接口返回非 JSON：${path}`, { status: 502, payload: text.slice(0, 500) })
     }
-    if (!response.ok || payload?.success === false) {
-      throw new DesignApiError(payload?.message || `请求失败：${path}`, {
-        code: payload?.code ?? response.status,
-        status: response.status,
-        payload,
-      })
-    }
-    return payload.data
+    if (!response.ok) throw errorFromResponse(response, text, payload)
+    if (isBusinessFailure(payload)) throw businessErrorFromPayload(payload, text, response)
+    return payload?.data ?? payload
   }
 
   async function createImageTask({
@@ -141,14 +151,17 @@ export function createMediaClient(credential, { origin = DESIGN_ORIGIN, fetchImp
     if (!modelId) throw new DesignApiError("createImageTask 需要 modelId", { code: "MISSING_MODEL" })
     if (!prompt) throw new DesignApiError("createImageTask 需要 prompt", { code: "MISSING_PROMPT" })
     const hasReference = referenceFileIds.length > 0
-    const size = width && height ? { width, height } : model ? resolveImageSize(model, { clarity, ratio, hasReference }) : null
+    const imageConstraint = model?.modelConstraints?.[0]?.imageGenConstraint
+    const resolvedClarity = allowedChoice(imageConstraint?.resolutionConfig, clarity)
+    const resolvedRatio = allowedChoice(imageConstraint?.aspectRatioConfig, ratio)
+    const size = model ? resolveImageSize(model, { clarity: resolvedClarity, ratio: resolvedRatio, hasReference }) : width && height ? { width, height } : null
     if (!size) throw new DesignApiError("createImageTask 需要 model 或 width/height，否则服务端会生成正方形图", { code: "MISSING_SIZE" })
     const body = {
       modelId,
       workType: "image",
       prompts: prompt,
-      clarity,
-      ratio,
+      clarity: resolvedClarity,
+      ratio: resolvedRatio,
       picNum: count,
       ...(size ? size : {}),
       ...(source ? { source } : {}),
@@ -205,22 +218,26 @@ export function createMediaClient(credential, { origin = DESIGN_ORIGIN, fetchImp
     return { publicId: data?.publicId ?? null, raw: data }
   }
 
-  async function getTaskDetail(publicId) {
+  async function getTaskDetail(publicId, { signal } = {}) {
     if (!publicId) throw new DesignApiError("getTaskDetail 需要 publicId", { code: "MISSING_PUBLIC_ID" })
-    return call("/v1/aigc/records/detail", { query: { publicId } })
+    return call("/v1/aigc/records/detail", { query: { publicId }, signal })
   }
 
-  async function getTaskStatus(publicId) {
-    return normalizeRecord(await getTaskDetail(publicId), origin)
+  async function getTaskStatus(publicId, { signal } = {}) {
+    return normalizeRecord(await getTaskDetail(publicId, { signal }), origin)
   }
 
-  async function waitForTask(publicId, { intervalMs = 3000, timeoutMs = 600000 } = {}) {
+  async function waitForTask(publicId, { intervalMs = 3000, timeoutMs = 600000, signal } = {}) {
     const startedAt = Date.now()
     for (;;) {
-      const status = await getTaskStatus(publicId)
+      const status = await getTaskStatus(publicId, { signal })
       if (status.finished) return status
-      if (status.failed) throw new DesignApiError(`任务失败：${publicId}`, { code: "TASK_FAILED", payload: status.raw })
-      if (Date.now() - startedAt > timeoutMs) throw new DesignApiError(`任务超时：${publicId}`, { code: "TASK_TIMEOUT", payload: status.raw })
+      if (status.failed) {
+        const raw = status.raw && typeof status.raw === "object" ? status.raw : {}
+        const detail = [raw.failMsg, raw.fail_msg, raw.errorMsg, raw.error_msg, raw.message].find((value) => typeof value === "string" && value) || ""
+        throw new DesignApiError(detail || `任务失败：${publicId}`, { code: "TASK_FAILED", payload: status.raw })
+      }
+      if (Date.now() - startedAt > timeoutMs) throw new DesignApiError(`任务超时：${publicId}`, { code: "TASK_TIMEOUT", status: 504, payload: status.raw })
       await new Promise(resolve => setTimeout(resolve, intervalMs))
     }
   }
@@ -276,8 +293,8 @@ export function getTaskDetail(credential, publicId, options) {
   return createMediaClient(credential, options).getTaskDetail(publicId)
 }
 
-export function getTaskStatus(credential, publicId, options) {
-  return createMediaClient(credential, options).getTaskStatus(publicId)
+export function getTaskStatus(credential, publicId, waitOptions, options) {
+  return createMediaClient(credential, options).getTaskStatus(publicId, waitOptions)
 }
 
 export function waitForTask(credential, publicId, waitOptions, options) {

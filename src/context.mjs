@@ -19,7 +19,12 @@ export const MODELS = [
     "reasoning": true,
     "tools": true,
     "vision": true,
-    "rate": 0.15,
+    "video": true,
+    "temperature": false,
+    "cost": {
+      "input": 0.15,
+      "output": 0.47
+    },
     "id": "qwen3.8-flash"
   },
   {
@@ -32,7 +37,12 @@ export const MODELS = [
     "reasoning": true,
     "tools": true,
     "vision": true,
-    "rate": 0.15,
+    "video": true,
+    "temperature": false,
+    "cost": {
+      "input": 0.15,
+      "output": 0.6
+    },
     "id": "qwen3.8-max"
   },
   {
@@ -45,7 +55,12 @@ export const MODELS = [
     "reasoning": true,
     "tools": true,
     "vision": true,
-    "rate": 0.15,
+    "video": true,
+    "temperature": false,
+    "cost": {
+      "input": 0.15,
+      "output": 0.6
+    },
     "id": "moonshot/kimi-k2.7-code"
   },
   {
@@ -58,7 +73,12 @@ export const MODELS = [
     "reasoning": true,
     "tools": true,
     "vision": true,
-    "rate": 0.15,
+    "video": true,
+    "temperature": false,
+    "cost": {
+      "input": 0.15,
+      "output": 0.6
+    },
     "id": "MiniMax/MiniMax-M3"
   },
   {
@@ -71,7 +91,12 @@ export const MODELS = [
     "reasoning": true,
     "tools": true,
     "vision": true,
-    "rate": 0.15,
+    "video": true,
+    "temperature": false,
+    "cost": {
+      "input": 0.15,
+      "output": 0.6
+    },
     "id": "gemini-3.5-flash"
   },
   {
@@ -84,7 +109,12 @@ export const MODELS = [
     "reasoning": true,
     "tools": true,
     "vision": false,
-    "rate": 1.74,
+    "video": false,
+    "temperature": false,
+    "cost": {
+      "input": 1.74,
+      "output": 3.48
+    },
     "id": "glm-5.2"
   },
   {
@@ -97,7 +127,12 @@ export const MODELS = [
     "reasoning": true,
     "tools": true,
     "vision": true,
-    "rate": 1.74,
+    "video": true,
+    "temperature": false,
+    "cost": {
+      "input": 1.74,
+      "output": 3.48
+    },
     "id": "qwen3.7-plus"
   },
   {
@@ -110,7 +145,12 @@ export const MODELS = [
     "reasoning": true,
     "tools": true,
     "vision": false,
-    "rate": 1.74,
+    "video": false,
+    "temperature": false,
+    "cost": {
+      "input": 1.74,
+      "output": 3.48
+    },
     "id": "qwen3.7-max"
   },
   {
@@ -123,7 +163,12 @@ export const MODELS = [
     "reasoning": true,
     "tools": true,
     "vision": false,
-    "rate": 1.74,
+    "video": false,
+    "temperature": false,
+    "cost": {
+      "input": 1.74,
+      "output": 3.48
+    },
     "id": "deepseek-v4-pro"
   },
   {
@@ -136,7 +181,12 @@ export const MODELS = [
     "reasoning": true,
     "tools": true,
     "vision": false,
-    "rate": 0.14,
+    "video": false,
+    "temperature": false,
+    "cost": {
+      "input": 0.14,
+      "output": 0.28
+    },
     "id": "deepseek-v4-flash-0731"
   },
   {
@@ -149,7 +199,12 @@ export const MODELS = [
     "reasoning": true,
     "tools": true,
     "vision": true,
-    "rate": 0.14,
+    "video": false,
+    "temperature": false,
+    "cost": {
+      "input": 0.14,
+      "output": 0.28
+    },
     "id": "kimi-k2.6"
   },
   {
@@ -162,7 +217,12 @@ export const MODELS = [
     "reasoning": true,
     "tools": true,
     "vision": true,
-    "rate": 10,
+    "video": false,
+    "temperature": false,
+    "cost": {
+      "input": 10,
+      "output": 45
+    },
     "id": "gpt-5.6-terra"
   },
   {
@@ -175,7 +235,12 @@ export const MODELS = [
     "reasoning": true,
     "tools": true,
     "vision": true,
-    "rate": 10,
+    "video": false,
+    "temperature": false,
+    "cost": {
+      "input": 10,
+      "output": 45
+    },
     "id": "gpt-5.6-luna"
   },
   {
@@ -188,7 +253,12 @@ export const MODELS = [
     "reasoning": true,
     "tools": true,
     "vision": true,
-    "rate": 10,
+    "video": false,
+    "temperature": false,
+    "cost": {
+      "input": 10,
+      "output": 45
+    },
     "id": "gpt-5.6-sol"
   },
   {
@@ -201,7 +271,12 @@ export const MODELS = [
     "reasoning": true,
     "tools": true,
     "vision": true,
-    "rate": 10,
+    "video": false,
+    "temperature": false,
+    "cost": {
+      "input": 10,
+      "output": 45
+    },
     "id": "gpt-5.5-0424-global"
   },
   {
@@ -214,8 +289,13 @@ export const MODELS = [
     "reasoning": true,
     "tools": true,
     "vision": true,
-    "rate": 3,
-    "id": "Claude Sonnet 5"
+    "video": false,
+    "temperature": false,
+    "cost": {
+      "input": 3,
+      "output": 15
+    },
+    "id": "claude-sonnet-5"
   },
   {
     "apiId": "bedrock/claude-sonnet-5",
@@ -227,8 +307,13 @@ export const MODELS = [
     "reasoning": true,
     "tools": true,
     "vision": true,
-    "rate": 3,
-    "id": "Claude Sonnet 5 bedrock"
+    "video": false,
+    "temperature": false,
+    "cost": {
+      "input": 3,
+      "output": 15
+    },
+    "id": "bedrock/claude-sonnet-5"
   },
   {
     "apiId": "vertex/claude-sonnet-5",
@@ -240,8 +325,13 @@ export const MODELS = [
     "reasoning": true,
     "tools": true,
     "vision": true,
-    "rate": 3,
-    "id": "Claude Sonnet 5 vertex"
+    "video": false,
+    "temperature": false,
+    "cost": {
+      "input": 3,
+      "output": 15
+    },
+    "id": "vertex/claude-sonnet-5"
   },
   {
     "apiId": "claude-sonnet-4-6",
@@ -253,8 +343,13 @@ export const MODELS = [
     "reasoning": true,
     "tools": true,
     "vision": true,
-    "rate": 3,
-    "id": "Claude Sonnet 4.6"
+    "video": false,
+    "temperature": false,
+    "cost": {
+      "input": 3,
+      "output": 15
+    },
+    "id": "claude-sonnet-4-6"
   },
   {
     "apiId": "qwen3.6-plus",
@@ -266,8 +361,13 @@ export const MODELS = [
     "reasoning": false,
     "tools": true,
     "vision": true,
-    "rate": 1,
-    "id": "Qwen 3.6 Plus"
+    "video": false,
+    "temperature": false,
+    "cost": {
+      "input": 1,
+      "output": 4
+    },
+    "id": "qwen3.6-plus"
   },
   {
     "apiId": "qwen4-max",
@@ -279,7 +379,12 @@ export const MODELS = [
     "reasoning": true,
     "tools": true,
     "vision": true,
-    "rate": 0.15,
+    "video": true,
+    "temperature": false,
+    "cost": {
+      "input": 0.15,
+      "output": 0.6
+    },
     "id": "qwen4-max"
   },
   {
@@ -292,8 +397,13 @@ export const MODELS = [
     "reasoning": true,
     "tools": true,
     "vision": true,
-    "rate": 3,
-    "id": "Claude Sonnet 4.5"
+    "video": false,
+    "temperature": false,
+    "cost": {
+      "input": 3,
+      "output": 15
+    },
+    "id": "claude_sonnet4_5"
   },
   {
     "apiId": "gemini-3-pro-preview",
@@ -305,8 +415,13 @@ export const MODELS = [
     "reasoning": true,
     "tools": true,
     "vision": true,
-    "rate": 1.25,
-    "id": "Gemini 3 Pro"
+    "video": true,
+    "temperature": false,
+    "cost": {
+      "input": 1.25,
+      "output": 10
+    },
+    "id": "gemini-3-pro-preview"
   },
   {
     "apiId": "gpt-6.1-sol",
@@ -318,8 +433,9 @@ export const MODELS = [
     "reasoning": false,
     "tools": true,
     "vision": true,
-    "rate": null,
-    "id": "GPT-6.1 Sol"
+    "video": false,
+    "temperature": false,
+    "id": "gpt-6.1-sol"
   },
   {
     "apiId": "deepseek-v4.1-flash-1017",
@@ -331,7 +447,8 @@ export const MODELS = [
     "reasoning": false,
     "tools": true,
     "vision": true,
-    "rate": null,
+    "video": false,
+    "temperature": false,
     "id": "deepseek-v4.1-flash-1017"
   },
   {
@@ -344,7 +461,8 @@ export const MODELS = [
     "reasoning": false,
     "tools": false,
     "vision": true,
-    "rate": null,
+    "video": false,
+    "temperature": false,
     "id": "全新imageV2 (I2I)"
   },
   {
@@ -357,8 +475,9 @@ export const MODELS = [
     "reasoning": false,
     "tools": false,
     "vision": true,
-    "rate": null,
-    "id": "标准图片模型 (I2I)"
+    "video": false,
+    "temperature": false,
+    "id": "标准图片模型 (I2I)-image"
   },
   {
     "apiId": "03871877c5d311f08f2e00163e00a7ab",
@@ -370,8 +489,9 @@ export const MODELS = [
     "reasoning": false,
     "tools": false,
     "vision": true,
-    "rate": null,
-    "id": "全能图片玩法 (I2I)"
+    "video": false,
+    "temperature": false,
+    "id": "全能图片玩法 (I2I)-image"
   },
   {
     "apiId": "455bda95909611f18f2e00163e00a7ab",
@@ -383,8 +503,9 @@ export const MODELS = [
     "reasoning": false,
     "tools": false,
     "vision": true,
-    "rate": null,
-    "id": "Seedream 5.0 pro (I2I)"
+    "video": false,
+    "temperature": false,
+    "id": "Seedream 5.0 pro (I2I)-image"
   },
   {
     "apiId": "49b1c59371d311f08f2e00163e00a7ab",
@@ -396,7 +517,8 @@ export const MODELS = [
     "reasoning": false,
     "tools": false,
     "vision": true,
-    "rate": null,
+    "video": false,
+    "temperature": false,
     "id": "Qwen-Image 2.0 (I2I)"
   },
   {
@@ -409,7 +531,8 @@ export const MODELS = [
     "reasoning": false,
     "tools": false,
     "vision": true,
-    "rate": null,
+    "video": false,
+    "temperature": false,
     "id": "万相2.7-image (I2I)"
   },
   {
@@ -422,311 +545,223 @@ export const MODELS = [
     "reasoning": false,
     "tools": false,
     "vision": true,
-    "rate": null,
-    "id": "自由灵感模版 (I2I)"
+    "video": false,
+    "temperature": false,
+    "id": "自由灵感模版 (I2I)-image"
+  },
+  {
+    "apiId": "e4f304868d264f7ea27aad193d89e513",
+    "name": "HappyWan Prime",
+    "kind": "video",
+    "group": "V2V/I2V",
+    "context": 0,
+    "output": 0,
+    "reasoning": false,
+    "tools": false,
+    "vision": true,
+    "video": true,
+    "temperature": false,
+    "id": "HappyWan Prime"
+  },
+  {
+    "apiId": "2e75601ddefd4505ad49ef37b89ab5ae",
+    "name": "HappyWan",
+    "kind": "video",
+    "group": "V2V/I2V",
+    "context": 0,
+    "output": 0,
+    "reasoning": false,
+    "tools": false,
+    "vision": true,
+    "video": true,
+    "temperature": false,
+    "id": "HappyWan"
   },
   {
     "apiId": "c890f4b88f2811f18f2e00163e00a7ab",
-    "name": "Wan3.0 (V2V)",
+    "name": "Wan3.0",
     "kind": "video",
-    "group": "V2V",
+    "group": "V2V/I2V",
     "context": 0,
     "output": 0,
     "reasoning": false,
     "tools": false,
     "vision": true,
-    "rate": null,
-    "id": "Wan3.0 (V2V)"
+    "video": true,
+    "temperature": false,
+    "id": "Wan3.0"
   },
   {
     "apiId": "532b5982430211f18f2e00163e00a7ab123",
-    "name": "HappyHorse 1.1 (V2V)",
+    "name": "HappyHorse 1.1",
     "kind": "video",
-    "group": "V2V",
+    "group": "V2V/I2V",
     "context": 0,
     "output": 0,
     "reasoning": false,
     "tools": false,
     "vision": true,
-    "rate": null,
-    "id": "HappyHorse 1.1 (V2V)"
+    "video": false,
+    "temperature": false,
+    "id": "HappyHorse 1.1"
   },
   {
     "apiId": "9b4c0f6b90a311f18f2e00163e00a7ab",
-    "name": "MiniMax H3 (V2V)",
+    "name": "MiniMax H3",
     "kind": "video",
-    "group": "V2V",
+    "group": "V2V/I2V",
     "context": 0,
     "output": 0,
     "reasoning": false,
     "tools": false,
     "vision": true,
-    "rate": null,
-    "id": "MiniMax H3 (V2V)"
+    "video": true,
+    "temperature": false,
+    "id": "MiniMax H3"
   },
   {
     "apiId": "f8f07d37946211f18f2e00163e00a7ab",
-    "name": "Seedance 2.5 (V2V)",
+    "name": "Seedance 2.5",
     "kind": "video",
-    "group": "V2V",
+    "group": "V2V/I2V",
     "context": 0,
     "output": 0,
     "reasoning": false,
     "tools": false,
     "vision": true,
-    "rate": null,
-    "id": "Seedance 2.5 (V2V)"
+    "video": true,
+    "temperature": false,
+    "id": "Seedance 2.5"
   },
   {
     "apiId": "532b5982430211f18f2e00163e00a7ab",
-    "name": "HappyHorse 1.0 (V2V)",
+    "name": "HappyHorse 1.0",
     "kind": "video",
-    "group": "V2V",
+    "group": "V2V/I2V",
     "context": 0,
     "output": 0,
     "reasoning": false,
     "tools": false,
     "vision": true,
-    "rate": null,
-    "id": "HappyHorse 1.0 (V2V)"
+    "video": false,
+    "temperature": false,
+    "id": "HappyHorse 1.0"
   },
   {
     "apiId": "03871877c5d311f08f2e00163e00a777",
-    "name": "Wan2.7 (V2V)",
+    "name": "Wan2.7",
     "kind": "video",
-    "group": "V2V",
+    "group": "V2V/I2V",
     "context": 0,
     "output": 0,
     "reasoning": false,
     "tools": false,
     "vision": true,
-    "rate": null,
-    "id": "Wan2.7 (V2V)"
+    "video": true,
+    "temperature": false,
+    "id": "Wan2.7"
   },
   {
     "apiId": "03871877c5d311f08f2e00163e00a885",
-    "name": "Wan2.6 (V2V)",
+    "name": "Wan2.6",
     "kind": "video",
-    "group": "V2V",
+    "group": "V2V/I2V",
     "context": 0,
     "output": 0,
     "reasoning": false,
     "tools": false,
     "vision": true,
-    "rate": null,
-    "id": "Wan2.6 (V2V)"
+    "video": true,
+    "temperature": false,
+    "id": "Wan2.6"
   },
   {
     "apiId": "202e0aa1742e11f18f2e00163e00a7ab",
-    "name": "Seedance 2.0 mini (V2V)",
+    "name": "Seedance 2.0 mini",
     "kind": "video",
-    "group": "V2V",
+    "group": "V2V/I2V",
     "context": 0,
     "output": 0,
     "reasoning": false,
     "tools": false,
     "vision": true,
-    "rate": null,
-    "id": "Seedance 2.0 mini (V2V)"
+    "video": true,
+    "temperature": false,
+    "id": "Seedance 2.0 mini"
   },
   {
     "apiId": "03871877c5d311f08f2e00163e00a784",
-    "name": "Seedance 2.0 VIP (V2V)",
+    "name": "Seedance 2.0 VIP",
     "kind": "video",
-    "group": "V2V",
+    "group": "V2V/I2V",
     "context": 0,
     "output": 0,
     "reasoning": false,
     "tools": false,
     "vision": true,
-    "rate": null,
-    "id": "Seedance 2.0 VIP (V2V)"
+    "video": true,
+    "temperature": false,
+    "id": "Seedance 2.0 VIP"
   },
   {
     "apiId": "03871877c5d311f08f2e00163e00a783",
-    "name": "可灵3.0 Omni (V2V)",
+    "name": "可灵3.0 Omni",
     "kind": "video",
-    "group": "V2V",
+    "group": "V2V/I2V",
     "context": 0,
     "output": 0,
     "reasoning": false,
     "tools": false,
     "vision": true,
-    "rate": null,
-    "id": "可灵3.0 Omni (V2V)"
+    "video": true,
+    "temperature": false,
+    "id": "可灵3.0 Omni"
   },
   {
     "apiId": "ff490416898a11f18f2e00163e00a7ab",
-    "name": "精选视频模型-轻量版 (V2V)",
+    "name": "精选视频模型-轻量版",
     "kind": "video",
-    "group": "V2V",
+    "group": "V2V/I2V",
     "context": 0,
     "output": 0,
     "reasoning": false,
     "tools": false,
     "vision": true,
-    "rate": null,
-    "id": "精选视频模型-轻量版 (V2V)"
+    "video": true,
+    "temperature": false,
+    "id": "精选视频模型-轻量版"
   },
   {
     "apiId": "ff7bcf77898a11f18f2e00163e00a7ab",
-    "name": "精选视频模型 (V2V)",
+    "name": "精选视频模型",
     "kind": "video",
-    "group": "V2V",
+    "group": "V2V/I2V",
     "context": 0,
     "output": 0,
     "reasoning": false,
     "tools": false,
     "vision": true,
-    "rate": null,
-    "id": "精选视频模型 (V2V)"
+    "video": true,
+    "temperature": false,
+    "id": "精选视频模型"
   },
   {
     "apiId": "3963f468a05b11f18f2e00163e00a7ab",
-    "name": "精选视频模型-增强版 (V2V)",
+    "name": "精选视频模型-增强版",
     "kind": "video",
-    "group": "V2V",
+    "group": "V2V/I2V",
     "context": 0,
     "output": 0,
     "reasoning": false,
     "tools": false,
     "vision": true,
-    "rate": null,
-    "id": "精选视频模型-增强版 (V2V)"
-  },
-  {
-    "apiId": "c890f4b88f2811f18f2e00163e00a7ab",
-    "name": "Wan3.0 (I2V)",
-    "kind": "video",
-    "group": "I2V",
-    "context": 0,
-    "output": 0,
-    "reasoning": false,
-    "tools": false,
-    "vision": true,
-    "rate": null,
-    "id": "Wan3.0 (I2V)"
-  },
-  {
-    "apiId": "532b5982430211f18f2e00163e00a7ab123",
-    "name": "HappyHorse 1.1 (I2V)",
-    "kind": "video",
-    "group": "I2V",
-    "context": 0,
-    "output": 0,
-    "reasoning": false,
-    "tools": false,
-    "vision": true,
-    "rate": null,
-    "id": "HappyHorse 1.1 (I2V)"
-  },
-  {
-    "apiId": "9b4c0f6b90a311f18f2e00163e00a7ab",
-    "name": "MiniMax H3 (I2V)",
-    "kind": "video",
-    "group": "I2V",
-    "context": 0,
-    "output": 0,
-    "reasoning": false,
-    "tools": false,
-    "vision": true,
-    "rate": null,
-    "id": "MiniMax H3 (I2V)"
-  },
-  {
-    "apiId": "f8f07d37946211f18f2e00163e00a7ab",
-    "name": "Seedance 2.5 (I2V)",
-    "kind": "video",
-    "group": "I2V",
-    "context": 0,
-    "output": 0,
-    "reasoning": false,
-    "tools": false,
-    "vision": true,
-    "rate": null,
-    "id": "Seedance 2.5 (I2V)"
-  },
-  {
-    "apiId": "532b5982430211f18f2e00163e00a7ab",
-    "name": "HappyHorse 1.0 (I2V)",
-    "kind": "video",
-    "group": "I2V",
-    "context": 0,
-    "output": 0,
-    "reasoning": false,
-    "tools": false,
-    "vision": true,
-    "rate": null,
-    "id": "HappyHorse 1.0 (I2V)"
-  },
-  {
-    "apiId": "03871877c5d311f08f2e00163e00a777",
-    "name": "Wan2.7 (I2V)",
-    "kind": "video",
-    "group": "I2V",
-    "context": 0,
-    "output": 0,
-    "reasoning": false,
-    "tools": false,
-    "vision": true,
-    "rate": null,
-    "id": "Wan2.7 (I2V)"
-  },
-  {
-    "apiId": "03871877c5d311f08f2e00163e00a885",
-    "name": "Wan2.6 (I2V)",
-    "kind": "video",
-    "group": "I2V",
-    "context": 0,
-    "output": 0,
-    "reasoning": false,
-    "tools": false,
-    "vision": true,
-    "rate": null,
-    "id": "Wan2.6 (I2V)"
-  },
-  {
-    "apiId": "202e0aa1742e11f18f2e00163e00a7ab",
-    "name": "Seedance 2.0 mini (I2V)",
-    "kind": "video",
-    "group": "I2V",
-    "context": 0,
-    "output": 0,
-    "reasoning": false,
-    "tools": false,
-    "vision": true,
-    "rate": null,
-    "id": "Seedance 2.0 mini (I2V)"
-  },
-  {
-    "apiId": "03871877c5d311f08f2e00163e00a784",
-    "name": "Seedance 2.0 VIP (I2V)",
-    "kind": "video",
-    "group": "I2V",
-    "context": 0,
-    "output": 0,
-    "reasoning": false,
-    "tools": false,
-    "vision": true,
-    "rate": null,
-    "id": "Seedance 2.0 VIP (I2V)"
-  },
-  {
-    "apiId": "03871877c5d311f08f2e00163e00a783",
-    "name": "可灵3.0 Omni (I2V)",
-    "kind": "video",
-    "group": "I2V",
-    "context": 0,
-    "output": 0,
-    "reasoning": false,
-    "tools": false,
-    "vision": true,
-    "rate": null,
-    "id": "可灵3.0 Omni (I2V)"
+    "video": true,
+    "temperature": false,
+    "id": "精选视频模型-增强版"
   },
   {
     "apiId": "03871877c5d311f08f2e00163e00a782",
-    "name": "可灵3.0 (I2V)",
+    "name": "可灵3.0",
     "kind": "video",
     "group": "I2V",
     "context": 0,
@@ -734,12 +769,13 @@ export const MODELS = [
     "reasoning": false,
     "tools": false,
     "vision": true,
-    "rate": null,
-    "id": "可灵3.0 (I2V)"
+    "video": false,
+    "temperature": false,
+    "id": "可灵3.0"
   },
   {
     "apiId": "103aebd9742f11f18f2e00163e00a7ab",
-    "name": "可灵3.0 Turbo (I2V)",
+    "name": "可灵3.0 Turbo",
     "kind": "video",
     "group": "I2V",
     "context": 0,
@@ -747,12 +783,13 @@ export const MODELS = [
     "reasoning": false,
     "tools": false,
     "vision": true,
-    "rate": null,
-    "id": "可灵3.0 Turbo (I2V)"
+    "video": false,
+    "temperature": false,
+    "id": "可灵3.0 Turbo"
   },
   {
     "apiId": "03871877c5d311f08f2e00163e00a985",
-    "name": "可灵2.5 (I2V)",
+    "name": "可灵2.5",
     "kind": "video",
     "group": "I2V",
     "context": 0,
@@ -760,12 +797,13 @@ export const MODELS = [
     "reasoning": false,
     "tools": false,
     "vision": true,
-    "rate": null,
-    "id": "可灵2.5 (I2V)"
+    "video": false,
+    "temperature": false,
+    "id": "可灵2.5"
   },
   {
     "apiId": "03871877c5d311f08f2e00163e00a781",
-    "name": "海螺2.3 (I2V)",
+    "name": "海螺2.3",
     "kind": "video",
     "group": "I2V",
     "context": 0,
@@ -773,46 +811,8 @@ export const MODELS = [
     "reasoning": false,
     "tools": false,
     "vision": true,
-    "rate": null,
-    "id": "海螺2.3 (I2V)"
-  },
-  {
-    "apiId": "ff490416898a11f18f2e00163e00a7ab",
-    "name": "精选视频模型-轻量版 (I2V)",
-    "kind": "video",
-    "group": "I2V",
-    "context": 0,
-    "output": 0,
-    "reasoning": false,
-    "tools": false,
-    "vision": true,
-    "rate": null,
-    "id": "精选视频模型-轻量版 (I2V)"
-  },
-  {
-    "apiId": "ff7bcf77898a11f18f2e00163e00a7ab",
-    "name": "精选视频模型 (I2V)",
-    "kind": "video",
-    "group": "I2V",
-    "context": 0,
-    "output": 0,
-    "reasoning": false,
-    "tools": false,
-    "vision": true,
-    "rate": null,
-    "id": "精选视频模型 (I2V)"
-  },
-  {
-    "apiId": "3963f468a05b11f18f2e00163e00a7ab",
-    "name": "精选视频模型-增强版 (I2V)",
-    "kind": "video",
-    "group": "I2V",
-    "context": 0,
-    "output": 0,
-    "reasoning": false,
-    "tools": false,
-    "vision": true,
-    "rate": null,
-    "id": "精选视频模型-增强版 (I2V)"
+    "video": false,
+    "temperature": false,
+    "id": "海螺2.3"
   }
 ]
