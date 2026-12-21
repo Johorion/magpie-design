@@ -47,7 +47,7 @@ export const MODELS = [
   },
   {
     "apiId": "moonshot/kimi-k2.7-code",
-    "name": "moonshot/kimi-k2.7-code",
+    "name": "Kimi K2.7 Code",
     "kind": "text",
     "group": "",
     "context": 262144,
@@ -61,11 +61,14 @@ export const MODELS = [
       "input": 0.15,
       "output": 0.6
     },
-    "id": "moonshot/kimi-k2.7-code"
+    "id": "kimi-k2.7-code",
+    "aliases": [
+      "moonshot/kimi-k2.7-code"
+    ]
   },
   {
     "apiId": "MiniMax/MiniMax-M3",
-    "name": "MiniMax/MiniMax-M3",
+    "name": "MiniMax-M3",
     "kind": "text",
     "group": "",
     "context": 1000000,
@@ -79,7 +82,10 @@ export const MODELS = [
       "input": 0.15,
       "output": 0.6
     },
-    "id": "MiniMax/MiniMax-M3"
+    "id": "minimax-m3",
+    "aliases": [
+      "MiniMax/MiniMax-M3"
+    ]
   },
   {
     "apiId": "gemini-3.5-flash",
@@ -173,7 +179,7 @@ export const MODELS = [
   },
   {
     "apiId": "deepseek-v4-flash-0731",
-    "name": "deepseek-v4-flash-0731",
+    "name": "DeepSeek V4 Flash 0731",
     "kind": "text",
     "group": "",
     "context": 1050000,
@@ -299,7 +305,7 @@ export const MODELS = [
   },
   {
     "apiId": "bedrock/claude-sonnet-5",
-    "name": "Claude Sonnet 5 bedrock",
+    "name": "Claude Sonnet 5 (Bedrock)",
     "kind": "text",
     "group": "",
     "context": 1000000,
@@ -313,11 +319,14 @@ export const MODELS = [
       "input": 3,
       "output": 15
     },
-    "id": "bedrock/claude-sonnet-5"
+    "id": "claude-sonnet-5-bedrock",
+    "aliases": [
+      "bedrock/claude-sonnet-5"
+    ]
   },
   {
     "apiId": "vertex/claude-sonnet-5",
-    "name": "Claude Sonnet 5 vertex",
+    "name": "Claude Sonnet 5 (Vertex)",
     "kind": "text",
     "group": "",
     "context": 1000000,
@@ -331,7 +340,10 @@ export const MODELS = [
       "input": 3,
       "output": 15
     },
-    "id": "vertex/claude-sonnet-5"
+    "id": "claude-sonnet-5-vertex",
+    "aliases": [
+      "vertex/claude-sonnet-5"
+    ]
   },
   {
     "apiId": "claude-sonnet-4-6",
@@ -407,7 +419,7 @@ export const MODELS = [
   },
   {
     "apiId": "gemini-3-pro-preview",
-    "name": "Gemini 3 Pro",
+    "name": "Gemini 3 Pro Preview",
     "kind": "text",
     "group": "",
     "context": 256000,
@@ -467,7 +479,7 @@ export const MODELS = [
   },
   {
     "apiId": "d4967573501411f08f2e00163e00a7ab",
-    "name": "标准图片模型 (I2I)",
+    "name": "标准图片模型 (I2I) image",
     "kind": "image",
     "group": "I2I",
     "context": 0,
@@ -477,11 +489,14 @@ export const MODELS = [
     "vision": true,
     "video": false,
     "temperature": false,
-    "id": "标准图片模型 (I2I)-image"
+    "id": "标准图片模型 (I2I)-image",
+    "aliases": [
+      "标准图片模型 (I2I)"
+    ]
   },
   {
     "apiId": "03871877c5d311f08f2e00163e00a7ab",
-    "name": "全能图片玩法 (I2I)",
+    "name": "全能图片玩法 (I2I) image",
     "kind": "image",
     "group": "I2I",
     "context": 0,
@@ -491,11 +506,14 @@ export const MODELS = [
     "vision": true,
     "video": false,
     "temperature": false,
-    "id": "全能图片玩法 (I2I)-image"
+    "id": "全能图片玩法 (I2I)-image",
+    "aliases": [
+      "全能图片玩法 (I2I)"
+    ]
   },
   {
     "apiId": "455bda95909611f18f2e00163e00a7ab",
-    "name": "Seedream 5.0 pro (I2I)",
+    "name": "Seedream 5.0 pro (I2I) image",
     "kind": "image",
     "group": "I2I",
     "context": 0,
@@ -505,7 +523,10 @@ export const MODELS = [
     "vision": true,
     "video": false,
     "temperature": false,
-    "id": "Seedream 5.0 pro (I2I)-image"
+    "id": "Seedream 5.0 pro (I2I)-image",
+    "aliases": [
+      "Seedream 5.0 pro (I2I)"
+    ]
   },
   {
     "apiId": "49b1c59371d311f08f2e00163e00a7ab",
@@ -537,7 +558,7 @@ export const MODELS = [
   },
   {
     "apiId": "zi_you_ling_gan",
-    "name": "自由灵感模版 (I2I)",
+    "name": "自由灵感模版 (I2I) image",
     "kind": "image",
     "group": "I2I",
     "context": 0,
@@ -547,7 +568,10 @@ export const MODELS = [
     "vision": true,
     "video": false,
     "temperature": false,
-    "id": "自由灵感模版 (I2I)-image"
+    "id": "自由灵感模版 (I2I)-image",
+    "aliases": [
+      "自由灵感模版 (I2I)"
+    ]
   },
   {
     "apiId": "e4f304868d264f7ea27aad193d89e513",

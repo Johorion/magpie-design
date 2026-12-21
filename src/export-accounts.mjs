@@ -12,9 +12,32 @@ export const EXPORT_ACTION = Object.freeze({
 
 const MESSAGE_LIMIT = 300
 const CREDENTIAL_HINT = "（含有效登录凭据，请妥善保管）"
+const REDACTED_HINT = "（已脱敏，不含登录凭据）"
 const WINDOWS_ACL_HINT = "；Windows 下文件权限取决于 Downloads 目录 ACL"
 const NOTHING_TO_EXPORT = "没有可导出的账号"
 const STORE_FILE_NAME = "plugin-auth.json"
+const SECRET_FIELD = /^(?:access|refresh|cookie|csrf|csrf[_-]?token|token|api[_-]?key|apikey|secret|password|authorization)$/i
+
+function redactValue(value) {
+  if (Array.isArray(value)) return value.map(redactValue)
+  if (!value || typeof value !== "object") return value
+  const output = {}
+  for (const [key, entry] of Object.entries(value)) {
+    if (SECRET_FIELD.test(key)) {
+      output[key] = entry === "" || entry === null || entry === undefined ? entry : "[REDACTED]"
+    } else if (key === "metadata" && entry && typeof entry === "object") {
+      output[key] = redactValue(entry)
+    } else {
+      output[key] = redactValue(entry)
+    }
+  }
+  return output
+}
+
+/** Copy of the export payload with credential fields replaced by [REDACTED]. */
+export function redactAccountsPayload(payload) {
+  return redactValue(payload)
+}
 
 function providerIdsOf({ providers, providerIds, provider } = {}) {
   const list = providers ?? providerIds ?? (provider ? [provider] : [])
@@ -105,31 +128,35 @@ export function exportAccountsToFile({
   home = os.homedir(),
   now = Date.now,
   platform = process.platform,
+  redact = false,
   writeFile = (file, content, options) => fs.writeFileSync(file, content, options),
   ensureDir = (dir) => fs.mkdirSync(dir, { recursive: true }),
   chmod = (file, mode) => fs.chmodSync(file, mode),
 } = {}) {
-  const payload = accountsPayloadOf(entries, providerIdsOf({ providers, providerIds, provider }))
+  const rawPayload = accountsPayloadOf(entries, providerIdsOf({ providers, providerIds, provider }))
+  const payload = redact ? redactAccountsPayload(rawPayload) : rawPayload
   const count = accountCountOf(payload)
-  if (count === 0) return { count: 0, file: "", platform }
+  if (count === 0) return { count: 0, file: "", platform, redacted: Boolean(redact) }
   const exportedIds = Object.keys(payload)
   const label = exportedIds.length === 1 ? exportedIds[0] : "multi"
+  const suffix = redact ? "-redacted" : ""
   const downloadDir = path.join(home, "Downloads")
   ensureDir(downloadDir)
-  const file = path.join(downloadDir, `magpie-${label}-accounts-${timestampOf(now)}.json`)
+  const file = path.join(downloadDir, `magpie-${label}-accounts${suffix}-${timestampOf(now)}.json`)
   writeFile(file, `${JSON.stringify(payload, null, 2)}\n`, { mode: 0o600 })
   chmod(file, 0o600)
-  return { count, file, platform }
+  return { count, file, platform, redacted: Boolean(redact) }
 }
 
 export function exportAccountsMessage(options = {}) {
   const providers = providerIdsOf(options)
   const { entries } = readProviderStore({ ...options, providers })
   if (entries.length === 0) return { message: NOTHING_TO_EXPORT }
-  const result = exportAccountsToFile({ ...options, providers, entries, ...options.fileOptions })
+  const redact = Boolean(options.redact ?? options.fileOptions?.redact)
+  const result = exportAccountsToFile({ ...options, providers, entries, ...options.fileOptions, redact })
   if (result.count === 0) return { message: NOTHING_TO_EXPORT }
-  const prefix = `已导出 ${result.count} 个账号到 `
-  const suffix = `${CREDENTIAL_HINT}${result.platform === "win32" ? WINDOWS_ACL_HINT : ""}`
+  const prefix = redact ? `已导出 ${result.count} 个脱敏账号到 ` : `已导出 ${result.count} 个账号到 `
+  const suffix = `${redact ? REDACTED_HINT : CREDENTIAL_HINT}${result.platform === "win32" ? WINDOWS_ACL_HINT : ""}`
   const budget = Math.max(20, MESSAGE_LIMIT - prefix.length - suffix.length)
   return { message: `${prefix}${truncatePath(result.file, budget)}${suffix}` }
 }

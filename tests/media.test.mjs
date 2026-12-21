@@ -24,22 +24,27 @@ function bodyOf(init) {
   return JSON.parse(String(init?.body ?? "{}"))
 }
 
-test("目录：文本模型键用上游真实 id，图片 id 全部含 image，媒体不写 limit，能力字段齐全", async () => {
+test("目录：文本模型键用公开 slug 并保留 apiId，图片 id 全部含 image，媒体不写 limit，能力字段齐全", async () => {
   const entries = await modelsHook()()
   const claude = entries["claude-sonnet-5"]
-  assert.ok(claude, "上游真实 id 作键")
+  assert.ok(claude, "基线条目仍可用")
   assert.equal(claude.name, "Claude Sonnet 5")
   assert.equal(claude.api.id, "claude-sonnet-5")
   assert.equal(entries["Claude Sonnet 5"], undefined)
+  assert.ok(entries["kimi-k2.7-code"], "公开 slug 作键")
+  assert.equal(entries["kimi-k2.7-code"].apiId, "moonshot/kimi-k2.7-code")
+  assert.equal(entries["moonshot/kimi-k2.7-code"], undefined, "旧公开 id 不列在模型表")
   assert.deepEqual(entries["qwen3.8-flash"].cost, { input: 0.15, output: 0.47 })
   assert.equal(entries["qwen3.8-flash"].limit.context, 990998)
   assert.equal(entries["qwen3.8-flash"].limit.output, 65536)
+  assert.equal(entries["qwen3.8-flash"].tag, "991K")
   assert.equal(entries["qwen3.8-flash"].capabilities.temperature, false)
 
   const images = Object.values(entries).filter((entry) => entry.capabilities.output.image)
   const videos = Object.values(entries).filter((entry) => entry.capabilities.output.video)
-  assert.equal(images.length, 7)
+  assert.equal(images.length, 6)
   assert.equal(videos.length, 19)
+  assert.equal(entries["自由灵感模版 (I2I)-image"], undefined, "已知不可用模型不列在模型表")
   for (const entry of images) {
     assert.match(entry.id, /image/i, entry.id)
     assert.equal(entry.modalities.output[0], "image")

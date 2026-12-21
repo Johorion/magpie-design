@@ -10,6 +10,11 @@ const manifest = JSON.parse(readFileSync(new URL("./package.json", import.meta.u
 const provider = providerManifest(PROVIDER)
 const PROVIDERS = Object.keys(manifest.magpie.providers ?? {})
 
+function exportRedactEnabled(options = {}, env = process.env) {
+  if (typeof options?.exportRedact === "boolean") return options.exportRedact
+  return /^(1|true|yes|on)$/i.test(String(env?.DDESIGN_EXPORT_REDACT ?? "").trim())
+}
+
 export const DDesignAuthPlugin = async (_ctx = {}, options = {}) => {
   const withExportAction = (result) => ({ ...result, actions: [EXPORT_ACTION] })
   const usage = usageHook()
@@ -29,8 +34,8 @@ export const DDesignAuthPlugin = async (_ctx = {}, options = {}) => {
         }
       },
       action: async (_getAuth, _provider, { id } = {}) =>
-        exportAccountsAction({ id, providers: PROVIDERS, home: options.homeDirectory }),
-      checkin: checkinHook(),
+        exportAccountsAction({ id, providers: PROVIDERS, home: options.homeDirectory, redact: exportRedactEnabled(options) }),
+      checkin: checkinHook(options),
     },
     provider: { id: PROVIDER, models: modelsHook() },
   }

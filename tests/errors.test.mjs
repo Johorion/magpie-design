@@ -54,8 +54,10 @@ test("聊天 402 原样透传并标 kept；429 保留 Retry-After；5xx 不改�
   assert.equal(limited.headers.get("Retry-After"), "7")
   assert.equal((await limited.json()).message, "请求过于频繁")
 
+  // 429 now opens a local account cooldown, so the 5xx passthrough check uses a fresh loader.
+  const fresh = await loaderHook()(async () => AUTH)
   const server = await withFetch(async () => jsonResponse({ code: "500", message: "内部错误" }, 500), () =>
-    loader.fetch("https://d.design/api/agent/v1/chat/completions", { method: "POST", body: "{}" }))
+    fresh.fetch("https://d.design/api/agent/v1/chat/completions", { method: "POST", body: "{}" }))
   assert.equal(server.status, 500)
   assert.equal((await server.json()).message, "内部错误")
 })

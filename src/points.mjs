@@ -1,5 +1,6 @@
 import { WEB_BASE } from "./context.mjs"
 import { businessErrorFromPayload, errorFromResponse, isBusinessFailure } from "./errors.mjs"
+import { DEFAULT_REQUEST_TIMEOUT_MS, fetchWithTimeout, readTextWithTimeout } from "./http.mjs"
 
 export const DAILY_CHECKIN_ACTION = "EVERYDAY_LOGIN"
 
@@ -18,16 +19,16 @@ function buildHeaders(credential, hasBody) {
   return headers
 }
 
-async function requestPointApi(path, credential, { method = "GET", body, signal } = {}) {
+async function requestPointApi(path, credential, { method = "GET", body, signal, timeoutMs = DEFAULT_REQUEST_TIMEOUT_MS } = {}) {
   if (!credential?.cookie) throw new Error("堆友登录态缺失")
   const hasBody = body !== undefined
-  const response = await fetch(`${WEB_BASE}${path}`, {
+  const response = await fetchWithTimeout(`${WEB_BASE}${path}`, {
     method,
     headers: buildHeaders(credential, hasBody),
     body: hasBody ? JSON.stringify(body) : undefined,
-    signal,
-  })
-  const text = await response.text()
+    ...(signal ? { signal } : {}),
+  }, { timeoutMs, signal })
+  const text = await readTextWithTimeout(response, { firstPacketTimeoutMs: timeoutMs, idleTimeoutMs: timeoutMs, signal })
   let payload = null
   try {
     payload = JSON.parse(text)
